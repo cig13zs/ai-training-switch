@@ -1,0 +1,30 @@
+{
+  "id": "pinterest",
+  "name": "Pinterest",
+  "settingsUrl": "https://www.pinterest.com/settings/privacy",
+  "hosts": [
+    "https://www.pinterest.com/*"
+  ],
+  "labels": [
+    "Use your data to train Pinterest Canvas"
+  ],
+  "wantOn": false,
+  "confirm": {
+    "texts": [
+      "Save"
+    ],
+    "avoidWords": [
+      "delete",
+      "deactivate"
+    ]
+  },
+  "signedOutUrlParts": [
+    "/login"
+  ],
+  "signedOutText": [],
+  "manual": false,
+  "source": "https://help.pinterest.com/en/article/manage-genai-settings",
+  "sourceNote": "Official help: Settings > Privacy and data, uncheck \"Use your data to train Pinterest Canvas\", then click Save. The page address comes from Pinterest's privacy and data settings article. Under 18s are opted out already.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false
+}

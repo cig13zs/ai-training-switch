@@ -1,0 +1,24 @@
+{
+  "id": "linkedin",
+  "name": "LinkedIn",
+  "settingsUrl": "https://www.linkedin.com/mypreferences/d/settings/data-for-ai-improvement",
+  "hosts": [
+    "https://www.linkedin.com/*"
+  ],
+  "labels": [
+    "Use my data for training content creation AI models",
+    "Data for Generative AI Improvement"
+  ],
+  "wantOn": false,
+  "signedOutUrlParts": [
+    "/login",
+    "/authwall"
+  ],
+  "signedOutText": [],
+  "manual": false,
+  "source": "https://www.linkedin.com/help/linkedin/answer/a6278444",
+  "sourceNote": "Official help names the setting \"Data for Generative AI Improvement\" (Settings > Data privacy). The longer switch wording is from a third party (proton.me); the official page could not be read in full. Settings address not confirmed.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false,
+  "weekly": false
+}

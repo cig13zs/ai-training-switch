@@ -1,0 +1,18 @@
+{
+  "id": "meta",
+  "name": "Meta (Facebook, Instagram)",
+  "settingsUrl": "https://help.meta.com/support/privacy/",
+  "hosts": [],
+  "labels": [],
+  "wantOn": false,
+  "manual": true,
+  "openSteps": [
+    "Meta has no switch for this. It has an objection request instead, mainly for people in the EU and UK.",
+    "Open the page, pick Facebook or Instagram, then \"How can I object to the use of my information\"",
+    "Say you object to your information being used to train AI at Meta, and give a reason that applies to you. Meta may say no."
+  ],
+  "source": "https://www.meta.com/help/quest/126192406164229/",
+  "sourceNote": "Official help: objections go through the Privacy Rights Request channel, then \"How can I object to the use of my information\". It is a GDPR right, so it mainly applies in the EU and UK, and Meta can turn it down. The old form address was unconfirmed and is replaced.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false
+}

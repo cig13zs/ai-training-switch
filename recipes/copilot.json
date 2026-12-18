@@ -1,0 +1,20 @@
+{
+  "id": "copilot",
+  "name": "Microsoft Copilot",
+  "settingsUrl": "https://copilot.microsoft.com/",
+  "hosts": [],
+  "labels": [],
+  "wantOn": false,
+  "signedOutUrlParts": [],
+  "signedOutText": [],
+  "openSteps": [
+    "Open Copilot, then your profile icon and your name",
+    "Go to Privacy and turn off \"Training on conversation activity\" and \"Training on voice conversations\"",
+    "If you use the new Copilot app (from August 2026), Microsoft lists no training switch for it, so there may be nothing to turn off"
+  ],
+  "manual": true,
+  "source": "https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls",
+  "sourceNote": "Official help (older Copilot app): profile > Privacy > \"Training on conversation activity\" (and a separate voice one). Microsoft says the new Copilot app from Aug 18 2026 has its own privacy page, and that page lists no training switch at all. Fixed the label from \"Model training on text\". v0.2.0: moved to steps, because the switch sits behind the profile menu and the new app may have none.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false
+}

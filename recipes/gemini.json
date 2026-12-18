@@ -1,0 +1,37 @@
+{
+  "id": "gemini",
+  "name": "Google Gemini",
+  "settingsUrl": "https://myactivity.google.com/product/gemini",
+  "hosts": [
+    "https://myactivity.google.com/*"
+  ],
+  "labels": [
+    "Chat content including text"
+  ],
+  "wantOn": false,
+  "signedOutUrlParts": [
+    "accounts.google.com"
+  ],
+  "signedOutText": [],
+  "manual": false,
+  "open": {
+    "texts": [
+      "On"
+    ],
+    "alreadyTexts": [
+      "Off"
+    ]
+  },
+  "confirm": {
+    "texts": [
+      "Turn off"
+    ],
+    "avoidWords": [
+      "delete"
+    ]
+  },
+  "source": "https://support.google.com/gemini/answer/13278892",
+  "sourceNote": "Official help: Settings > Gemini History. Training is its own box, \"Chat content including text & uploads\", saved with a Turn off button. The old \"Keep activity\" switch is now called History; if History is off the box is off too. The recipe opens the On menu, unticks that box only, presses Turn off and never the delete option. Exact menu layout not seen yet.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false
+}

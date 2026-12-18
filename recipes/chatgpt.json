@@ -1,0 +1,24 @@
+{
+  "id": "chatgpt",
+  "name": "ChatGPT",
+  "settingsUrl": "https://chatgpt.com/#settings/DataControls",
+  "hosts": [
+    "https://chatgpt.com/*"
+  ],
+  "labels": [
+    "Improve the model for everyone"
+  ],
+  "wantOn": false,
+  "signedOutUrlParts": [
+    "/auth/login"
+  ],
+  "signedOutText": [
+    "Log in",
+    "Sign up for free"
+  ],
+  "manual": false,
+  "source": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+  "sourceNote": "Official help: Settings > Data controls > \"Improve the model for everyone\". Matches the recipe.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false
+}

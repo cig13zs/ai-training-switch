@@ -1,0 +1,21 @@
+{
+  "id": "grammarly",
+  "name": "Grammarly",
+  "settingsUrl": "https://account.grammarly.com/customize",
+  "hosts": [
+    "https://account.grammarly.com/*"
+  ],
+  "labels": [
+    "Product improvement and training"
+  ],
+  "wantOn": false,
+  "signedOutUrlParts": [
+    "/signin"
+  ],
+  "signedOutText": [],
+  "manual": false,
+  "source": "https://support.grammarly.com/hc/en-us/articles/25555503115277",
+  "sourceNote": "Official help names the switch \"Product Improvement and Training\". Settings address not confirmed.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false
+}

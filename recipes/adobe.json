@@ -1,0 +1,22 @@
+{
+  "id": "adobe",
+  "name": "Adobe",
+  "settingsUrl": "https://account.adobe.com/privacy",
+  "hosts": [
+    "https://account.adobe.com/*"
+  ],
+  "labels": [
+    "Content analysis for product improvement",
+    "Allow my content to be analyzed"
+  ],
+  "wantOn": false,
+  "signedOutUrlParts": [
+    "auth.services.adobe.com"
+  ],
+  "signedOutText": [],
+  "manual": false,
+  "source": "https://helpx.adobe.com/account/individual/terms-policies-and-regulations/content-analysis-faq.html",
+  "sourceNote": "Official help: sign in at account.adobe.com/privacy, section \"Content analysis for product improvement\", switch it off. Added the section name as the main label. Business accounts are managed by their admin.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false
+}

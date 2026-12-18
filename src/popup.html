@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>AI Training Switch</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="top">
+  <img class="mark" src="../icons/32.png" alt="" width="28" height="28">
+  <div>
+    <h1>AI Training Switch</h1>
+    <p id="summary" class="summary">Loading</p>
+  </div>
+</header>
+<main>
+  <section id="hero" class="hero"></section>
+  <h2 class="section">Your sites</h2>
+  <ul id="sites" class="rows"></ul>
+  <h2 class="section">By hand</h2>
+  <ul id="manual" class="rows"></ul>
+</main>
+<footer class="foot">
+  <label class="toggle">
+    <input id="weekly" type="checkbox" role="switch">
+    <span class="track" aria-hidden="true"></span>
+    <span>Check every week</span>
+  </label>
+  <p>Once a week, opens each site in a background tab for a few seconds to see if training was turned back on. It only reads. A red number on the icon means a site needs a look.</p>
+</footer>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="popup.js"></script>
+</body>
+</html>

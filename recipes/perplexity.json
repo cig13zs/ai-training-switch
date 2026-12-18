@@ -1,0 +1,21 @@
+{
+  "id": "perplexity",
+  "name": "Perplexity",
+  "settingsUrl": "https://www.perplexity.ai/account/preferences",
+  "hosts": [
+    "https://www.perplexity.ai/*"
+  ],
+  "labels": [
+    "AI data retention"
+  ],
+  "wantOn": false,
+  "signedOutUrlParts": [],
+  "signedOutText": [
+    "Sign in or create an account"
+  ],
+  "manual": false,
+  "source": "https://www.perplexity.ai/help-center/en/articles/10354855-what-data-does-perplexity-collect-about-me",
+  "sourceNote": "Official help: Settings > Preferences (perplexity.ai/account/preferences), switch \"AI data retention\". Fixed the address; dropped the guessed second label.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false
+}

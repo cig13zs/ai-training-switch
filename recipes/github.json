@@ -1,0 +1,28 @@
+{
+  "id": "github",
+  "name": "GitHub Copilot",
+  "settingsUrl": "https://github.com/settings/copilot/features",
+  "hosts": [
+    "https://github.com/*"
+  ],
+  "labels": [
+    "Allow GitHub to use my data for AI model training"
+  ],
+  "choose": {
+    "option": "Disabled"
+  },
+  "signedOutUrlParts": [
+    "/login"
+  ],
+  "signedOutText": [],
+  "manual": false,
+  "openSteps": [
+    "Click your profile picture, then Copilot settings.",
+    "Find \"Allow GitHub to use my data for AI model training\" and pick Disabled.",
+    "Copilot Business and Enterprise accounts don't show this setting, because GitHub doesn't train on them."
+  ],
+  "source": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies",
+  "sourceNote": "Official docs: since April 24, 2026, Free, Pro, Pro+ and Max data may be used for training. Copilot settings, dropdown \"Allow GitHub to use my data for AI model training\", pick Disabled. The docs don't give the page address; /settings/copilot/features comes from GitHub community posts. If the dropdown isn't a plain <select>, the extension reports not found and shows these steps.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false
+}

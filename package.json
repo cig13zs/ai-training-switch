@@ -1,0 +1,12 @@
+{
+  "name": "ai-training-switch",
+  "version": "0.2.0",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  },
+  "license": "MIT",
+  "description": "Turns off AI-training settings on your accounts from one popup, then checks they stayed off."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "tumblr",
+  "name": "Tumblr",
+  "settingsUrl": "https://www.tumblr.com/settings/blog",
+  "hosts": [
+    "https://www.tumblr.com/*"
+  ],
+  "labels": [
+    "Prevent third-party sharing for"
+  ],
+  "wantOn": true,
+  "signedOutUrlParts": [
+    "/login"
+  ],
+  "signedOutText": [],
+  "manual": false,
+  "openSteps": [
+    "This switch is set per blog, and the extension only does the blog the page opens on.",
+    "For other blogs, pick the blog in blog settings and turn on \"Prevent third-party sharing\" under Visibility."
+  ],
+  "source": "https://help.tumblr.com/knowledge-base/privacy-options/",
+  "sourceNote": "Official help: blog settings (tumblr.com/settings/blog), Visibility section, turn ON \"Prevent third-party sharing for [blog name]\". It stops sharing with partners including those that train AI. It is per blog, so only one blog is done.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false,
+  "note": "Only does the blog the settings page opens on. Other blogs need the steps by hand."
+}

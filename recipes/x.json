@@ -1,0 +1,22 @@
+{
+  "id": "x",
+  "name": "X",
+  "settingsUrl": "https://x.com/settings/grok_settings",
+  "hosts": [
+    "https://x.com/*"
+  ],
+  "labels": [
+    "to be used for training and fine-tuning"
+  ],
+  "wantOn": false,
+  "signedOutUrlParts": [
+    "/i/flow/login"
+  ],
+  "signedOutText": [],
+  "manual": false,
+  "source": "https://help.x.com/en/using-x/about-grok",
+  "sourceNote": "Official help: Settings > Privacy and safety > Data sharing and personalization > Grok & Third-party Collaborators. The option text ends \"to be used for training and fine-tuning\". Settings address not confirmed by the page.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false,
+  "weekly": false
+}

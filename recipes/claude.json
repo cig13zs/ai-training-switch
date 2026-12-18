@@ -1,0 +1,22 @@
+{
+  "id": "claude",
+  "name": "Claude",
+  "settingsUrl": "https://claude.ai/settings/data-privacy-controls",
+  "hosts": [
+    "https://claude.ai/*"
+  ],
+  "labels": [
+    "Help improve Claude",
+    "Help improve our AI models"
+  ],
+  "wantOn": false,
+  "signedOutUrlParts": [
+    "/login"
+  ],
+  "signedOutText": [],
+  "manual": false,
+  "source": "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
+  "sourceNote": "Official help: Settings > Privacy (claude.ai/settings/data-privacy-controls), switch under \"Help Improve our AI models\". Added that wording as a second label.",
+  "checkedAgainstHelp": "2026-12-14",
+  "triedOnRealPage": false
+}

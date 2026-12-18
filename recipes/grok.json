@@ -1,0 +1,18 @@
+{
+  "id": "grok",
+  "name": "Grok",
+  "settingsUrl": "https://grok.com/",
+  "hosts": [],
+  "labels": [],
+  "wantOn": false,
+  "manual": true,
+  "openSteps": [
+    "Open grok.com, click your name in the lower left, then Settings.",
+    "Open Data controls and turn off \"Improve the Model\".",
+    "This is separate from the Grok setting on X. Thumbs up or down on an answer can still be used for training."
+  ],
+  "source": "https://joindeleteme.com/ai-privacy-settings/grok-privacy-settings-guide/",
+  "sourceNote": "DeleteMe guide (Sep 2026): grok.com > your name > Settings > Data controls > \"Improve the Model\". Separate from x.com. The setting sits in a menu with no address, so the extension gives steps.",
+  "checkedAgainstHelp": "2026-12-18",
+  "triedOnRealPage": false
+}
