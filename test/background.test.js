@@ -114,25 +114,24 @@ test('never uses an incognito window, and waits when there is no normal one', as
 });
 
 test('badge counts only sites where training is on', async () => {
-  const gpt = recipe('chatgpt'); const x = recipe('x');
+  const gpt = recipe('chatgpt'); const gh = recipe('github');
   const { chrome, send, idle } = worker({
-    granted: [...gpt.hosts, ...x.hosts],
-    pages: { [gpt.settingsUrl]: { result: { status: 'needs_change' } }, [x.settingsUrl]: { endsAt: 'https://x.com/i/flow/login' } },
+    granted: [...gpt.hosts, ...gh.hosts],
+    pages: { [gpt.settingsUrl]: { result: { status: 'needs_change' } }, [gh.settingsUrl]: { endsAt: 'https://github.com/login' } },
   });
-  await send({ type: 'run', ids: ['chatgpt', 'x'], mode: 'check' });
+  await send({ type: 'run', ids: ['chatgpt', 'github'], mode: 'check' });
   await idle();
   const badges = chrome.log.filter((l) => l[0] === 'badge').map((l) => l[1]);
   assert.strictEqual(badges.at(-1), '1');
 });
 
-test('weekly check skips LinkedIn and X and only reads', async () => {
+test('weekly check only reads', async () => {
   const all = JSON.parse(read('recipes/index.json')).map(recipe).filter((r) => !r.manual);
   const { chrome, idle } = worker({ granted: all.flatMap((r) => r.hosts), local: { settings: { weekly: true } } });
   chrome.alarms.onAlarm.fire({ name: 'weekly' });
   await idle();
   const injects = chrome.log.filter((l) => l[0] === 'inject');
   assert.ok(injects.length > 0 && injects.every((l) => l[2] === 'check'));
-  assert.ok(!injects.some((l) => ['linkedin', 'x'].includes(l[1])));
 });
 
 test('weekly check stays off until it is turned on', async () => {
@@ -174,4 +173,38 @@ test('remove access drops the permission and the result', async () => {
   await send({ type: 'forget', id: 'chatgpt' });
   assert.ok(!chrome.perms.has(gpt.hosts[0]));
   assert.ok(!('r:chatgpt' in chrome.storage._local));
+});
+
+test('turning the weekly check on moves the next check a week from now', async () => {
+  const { chrome } = worker({});
+  await chrome.storage.local.set({ settings: { weekly: true } });
+  await new Promise((r) => setTimeout(r, 20));
+  const i = chrome.log.findIndex((l) => l[0] === 'clear' && l[1] === 'weekly');
+  const made = chrome.log.findIndex((l, n) => n > i && l[0] === 'alarm' && l[1] === 'weekly');
+  assert.ok(i >= 0 && made > i);
+  assert.strictEqual(chrome.log[made][2].delayInMinutes, 7 * 24 * 60);
+});
+
+test('a failure before anything was pressed is never reported as turned off', async () => {
+  const gpt = recipe('chatgpt');
+  const { chrome, send, idle } = worker({ granted: gpt.hosts, pages: { [gpt.settingsUrl]: { result: { status: 'failed' } } } });
+  await send({ type: 'run', ids: ['chatgpt'], mode: 'apply' });
+  await idle();
+  assert.strictEqual(chrome.storage._local['r:chatgpt'].status, 'failed');
+  assert.strictEqual(chrome.log.filter((l) => l[0] === 'inject').length, 1, 'no second visit');
+});
+
+test('weekly check and badge ignore sites marked as not used, and old results for step-only sites', async () => {
+  const gpt = recipe('chatgpt'); const gh = recipe('github');
+  const { chrome, idle } = worker({
+    granted: [...gpt.hosts, ...gh.hosts],
+    local: { settings: { weekly: true }, skip: ['chatgpt'], 'r:x': { status: 'needs_change', at: 1 }, 'r:chatgpt': { status: 'needs_change', at: 1 } },
+    pages: { [gh.settingsUrl]: { result: { status: 'already' } } },
+  });
+  chrome.runtime.onInstalled.fire({ reason: 'update' });
+  chrome.alarms.onAlarm.fire({ name: 'weekly' });
+  await idle();
+  assert.ok(!chrome.log.some((l) => l[0] === 'inject' && l[1] === 'chatgpt'));
+  assert.ok(!('r:x' in chrome.storage._local), 'old step-only result dropped');
+  assert.strictEqual(chrome.log.filter((l) => l[0] === 'badge').at(-1)[1], '');
 });

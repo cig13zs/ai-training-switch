@@ -1,8 +1,9 @@
 {
   "name": "ai-training-switch",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "sites": "node scripts/sites.js"
   },
   "devDependencies": {
     "jsdom": "^26.0.0"

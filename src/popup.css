@@ -101,3 +101,6 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   * { transition: none !important; animation: none !important; }
   .spin { display: none; }
 }
+.foot .links { margin-top: 8px; }
+.foot .links a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.foot .links a:hover { color: var(--text); }

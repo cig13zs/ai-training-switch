@@ -44,3 +44,25 @@ What they found and what changed:
 - Added a privacy policy, which the store requires for host access.
 
 Still open: nothing has run on a real signed-in page, and the popup hasn't been seen in a real Chrome window. Both need a person with accounts.
+
+## v0.3.0 (2026-12-18): first impressions
+
+An independent reviewer read it as a stranger finding the repo, then as a store reviewer. It reproduced one real bug and ranked the rest.
+
+- **A real bug: false "failed" when a site swaps the switch.** Many sites replace the switch element after a click. The engine kept polling the old, detached element and reported failure even though the change took. It now looks the switch up again when the old one leaves the page, and a fresh page load gets the last word on any press that looked like it didn't take. Both cases have tests.
+- **The LinkedIn and X note contradicted itself.** It said their terms ban automated use, then automated them anyway when you pressed a button. Both are now steps only, and their hosts are gone from the manifest.
+- **Twelve sites in one Chrome prompt is scary**, and most people don't use all of them. Each site now has "I don't use this", which moves it to a Not using list, gives back access and forgets its result. The first-run text says what Chrome's warning means and suggests trimming the list first.
+- **Gemini's note was a guess.** It now says what the recipe actually does: unticks the training box only and leaves History alone. Twitch's "on by default" claim is now credited to Malwarebytes, since Twitch's own help doesn't say it.
+- **Turning on the weekly check didn't restart the week.** The alarm kept its install-day schedule. It now restarts when you turn it on.
+- **A stranger couldn't tell what works.** The README has a site table built from the recipes (a test fails if it drifts), says plainly that nothing has been tried on a real account, and has install steps. The site report is now a form with a site list and a fixed set of outcomes.
+- **The store listing would oversell it.** STORE.md now says not to submit until at least three sites have a real-account pass.
+
+Considered and skipped: reporting a cross-domain redirect as its own status (the common case is a normal sign-in redirect, so "signed out" is right), and showing nearby labels when the switch isn't found (useful for reports, but it means reading more of the page than the privacy promise covers).
+
+A second reviewer then attacked these fixes and found two more real bugs, both reproduced and fixed with tests:
+- The "fresh read decides" rule also caught failures that happened before anything was pressed, like a tab that never loaded. If the setting happened to be off already, the popup said the extension had turned it off. Now only a real press gets the second read, and only if access is still there.
+- The red badge counted results it no longer showed: old LinkedIn and X results from 0.2.0, and sites marked "I don't use this". Old results for step-only sites are now cleared on update, and the badge and weekly check only look at sites you use.
+
+It also caught that "I don't use this" sent keyboard focus to "Turn off everywhere", one Enter away from Chrome's prompt. Focus now goes to the next site.
+
+Still open, same as before: no real signed-in page, no real Chrome window.

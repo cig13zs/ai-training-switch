@@ -2,23 +2,17 @@
   "id": "linkedin",
   "name": "LinkedIn",
   "settingsUrl": "https://www.linkedin.com/mypreferences/d/settings/data-for-ai-improvement",
-  "hosts": [
-    "https://www.linkedin.com/*"
-  ],
-  "labels": [
-    "Use my data for training content creation AI models",
-    "Data for Generative AI Improvement"
-  ],
+  "hosts": [],
+  "labels": [],
   "wantOn": false,
-  "signedOutUrlParts": [
-    "/login",
-    "/authwall"
-  ],
-  "signedOutText": [],
-  "manual": false,
+  "manual": true,
   "source": "https://www.linkedin.com/help/linkedin/answer/a6278444",
-  "sourceNote": "Official help names the setting \"Data for Generative AI Improvement\" (Settings > Data privacy). The longer switch wording is from a third party (proton.me); the official page could not be read in full. Settings address not confirmed.",
+  "sourceNote": "Official help names the setting \"Data for Generative AI Improvement\" (Settings > Data privacy). The longer switch wording is from a third party (proton.me); the official page could not be read in full. Settings address not confirmed. Moved to steps on 2026-12-18: LinkedIn's terms ban automated activity on the site, so the extension only opens the page.",
   "checkedAgainstHelp": "2026-12-14",
   "triedOnRealPage": false,
-  "weekly": false
+  "openSteps": [
+    "Open LinkedIn, click Me at the top, then Settings & Privacy.",
+    "Open Data privacy, then Data for Generative AI Improvement.",
+    "Turn the switch off."
+  ]
 }

@@ -22,5 +22,6 @@
   "sourceNote": "Official help: blog settings (tumblr.com/settings/blog), Visibility section, turn ON \"Prevent third-party sharing for [blog name]\". It stops sharing with partners including those that train AI. It is per blog, so only one blog is done.",
   "checkedAgainstHelp": "2026-12-14",
   "triedOnRealPage": false,
-  "note": "Only does the blog the settings page opens on. Other blogs need the steps by hand."
+  "note": "Only does the blog the settings page opens on. Other blogs need the steps by hand.",
+  "tableLabel": "Prevent third-party sharing for [blog]"
 }

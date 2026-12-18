@@ -16,7 +16,7 @@
     "Log In"
   ],
   "manual": false,
-  "note": "Covers your channel's content. Twitch turned this on for every channel by default in August 2026.",
+  "note": "Covers your channel's content. Malwarebytes reported in August 2026 that Twitch had turned this on for every channel.",
   "source": "https://www.malwarebytes.com/blog/ai/2026/08/twitch-wants-your-content-for-amazon-ai-training-heres-how-to-opt-out",
   "sourceNote": "No Twitch help page found. Malwarebytes and TechCrunch (Aug 2026): Settings > Security and Privacy (twitch.tv/settings/security), near the bottom, toggle \"Training for Generative AI\", on by default, turn it off.",
   "checkedAgainstHelp": "2026-12-18",

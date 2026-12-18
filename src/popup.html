@@ -16,10 +16,12 @@
 </header>
 <main>
   <section id="hero" class="hero"></section>
-  <h2 class="section">Your sites</h2>
+  <h2 class="section" id="sitesHead">Your sites</h2>
   <ul id="sites" class="rows"></ul>
   <h2 class="section">By hand</h2>
   <ul id="manual" class="rows"></ul>
+  <h2 class="section" id="skipHead" hidden>Not using</h2>
+  <ul id="skipped" class="rows"></ul>
 </main>
 <footer class="foot">
   <label class="toggle">
@@ -28,6 +30,7 @@
     <span>Check every week</span>
   </label>
   <p>Once a week, opens each site in a background tab for a few seconds to see if training was turned back on. It only reads. A red number on the icon means a site needs a look.</p>
+  <p class="links"><a href="https://github.com/cig13zs/ai-training-switch/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a> · <a href="https://github.com/cig13zs/ai-training-switch/issues/new?template=site-report.yml" target="_blank" rel="noopener">Report a site</a></p>
 </footer>
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="popup.js"></script>

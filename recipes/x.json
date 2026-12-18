@@ -2,21 +2,17 @@
   "id": "x",
   "name": "X",
   "settingsUrl": "https://x.com/settings/grok_settings",
-  "hosts": [
-    "https://x.com/*"
-  ],
-  "labels": [
-    "to be used for training and fine-tuning"
-  ],
+  "hosts": [],
+  "labels": [],
   "wantOn": false,
-  "signedOutUrlParts": [
-    "/i/flow/login"
-  ],
-  "signedOutText": [],
-  "manual": false,
+  "manual": true,
   "source": "https://help.x.com/en/using-x/about-grok",
-  "sourceNote": "Official help: Settings > Privacy and safety > Data sharing and personalization > Grok & Third-party Collaborators. The option text ends \"to be used for training and fine-tuning\". Settings address not confirmed by the page.",
+  "sourceNote": "Official help: Settings > Privacy and safety > Data sharing and personalization > Grok & Third-party Collaborators. The option text ends \"to be used for training and fine-tuning\". Settings address not confirmed by the page. Moved to steps on 2026-12-18: X's terms ban automated access, so the extension only opens the page.",
   "checkedAgainstHelp": "2026-12-14",
   "triedOnRealPage": false,
-  "weekly": false
+  "openSteps": [
+    "Open X, then More > Settings and privacy.",
+    "Open Privacy and safety > Data sharing and personalization > Grok & Third-party Collaborators.",
+    "Untick the box that ends \"to be used for training and fine-tuning\"."
+  ]
 }

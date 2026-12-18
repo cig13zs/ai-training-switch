@@ -126,9 +126,15 @@ async function runRecipe(recipe, mode) {
   let flipped = false;
   for (let i = 0; i < 10 && !flipped; i++) {
     await sleep(300);
+    // Many sites swap in a new switch element when the setting changes.
+    if (!el.isConnected) {
+      const fresh = find();
+      if (fresh.length !== 1) continue;
+      el = fresh[0];
+    }
     flipped = isOn(el) === wantOn;
   }
-  if (!flipped) return { status: 'failed' };
+  if (!flipped) return { status: 'failed', reason: 'no_flip' };
   if (!confirm) return { status: 'changed' };
 
   const savers = buttons(confirm.texts);
@@ -137,9 +143,8 @@ async function runRecipe(recipe, mode) {
   if (avoid.some((a) => textOf(savers[0]).includes(a))) return { status: 'failed', reason: 'unsafe_confirm' };
   savers[0].click();
   await sleep(1500);
-  if (el.isConnected) return { status: isOn(el) === wantOn ? 'changed' : 'failed' };
-  const again = find();
-  if (again.length === 1) return { status: isOn(again[0]) === wantOn ? 'changed' : 'failed' };
+  const after = el.isConnected ? [el] : find();
+  if (after.length === 1) return isOn(after[0]) === wantOn ? { status: 'changed' } : { status: 'failed', reason: 'no_flip' };
   // The dialog closed and took the switch with it. The weekly check reopens it.
   return { status: 'unconfirmed' };
 }
@@ -147,6 +152,9 @@ async function runRecipe(recipe, mode) {
 // After pressing, the page is opened again and only read. This decides what to tell the person.
 // A press counts as done only when a fresh load shows the new setting.
 function afterRecheck(applied, rechecked) {
+  // A press that seemed not to take can still have saved, so the fresh read decides.
+  // Only a real press counts here. A failure before anything was pressed stays a failure.
+  if (applied.status === 'failed' && applied.reason === 'no_flip') return rechecked.status === 'already' ? { status: 'changed' } : applied;
   if (!['changed', 'unconfirmed'].includes(applied.status)) return applied;
   if (rechecked.status === 'already') return { status: 'changed' };
   if (rechecked.status === 'needs_change') return { status: 'failed', reason: 'did_not_stick' };

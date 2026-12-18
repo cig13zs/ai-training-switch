@@ -6,7 +6,7 @@ The most useful thing right now is trying a site with your own account and sayin
 Each site is one JSON file in `recipes/`. Look at `chatgpt.json` for a plain switch, `github.json` for a dropdown, and `gemini.json` for a switch behind a menu.
 
 1. Copy a recipe and change `settingsUrl`, `hosts`, the switch `labels` and `wantOn`.
-2. Add the id to `recipes/index.json` and the host to `optional_host_permissions` in `manifest.json`.
+2. Add the id to `recipes/index.json` and the host to `optional_host_permissions` in `manifest.json`, then run `npm run sites` to update the README table.
 3. Put the company's help page in `source`, and set `checkedAgainstHelp` to today's date.
 4. If you tried it on a real account, set `triedOnRealPage` to `true` and say so in the PR.
 

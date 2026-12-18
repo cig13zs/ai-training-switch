@@ -49,7 +49,7 @@ test('reports not_found instead of guessing', async () => {
 
 test('reports failed when the click does nothing', async () => {
   const w = page(`<div><span>Improve the model</span><button role="switch" aria-checked="true"></button></div>`);
-  assert.deepStrictEqual({ ...(await w.runRecipe(recipe(), 'apply')) }, { status: 'failed' });
+  assert.deepStrictEqual({ ...(await w.runRecipe(recipe(), 'apply')) }, { status: 'failed', reason: 'no_flip' });
 });
 
 test('detects a sign-in page', async () => {
@@ -234,4 +234,35 @@ test('two "Off" buttons elsewhere do not count as Gemini already off', async () 
   const w = page(`<button>Off</button><button>Off</button>`);
   const r = await w.runRecipe(gemini({ timeoutMs: 1200 }), 'check');
   assert.strictEqual(r.status, 'not_found');
+});
+
+test('a switch the site swaps for a new element still counts as changed', async () => {
+  const w = page(`<div><span>Improve the model for everyone</span><button role="switch" aria-checked="true"></button></div>`);
+  const s = w.document.querySelector('button');
+  s.addEventListener('click', () => { const n = s.cloneNode(); n.setAttribute('aria-checked', 'false'); s.replaceWith(n); });
+  assert.deepStrictEqual({ ...(await w.runRecipe(recipe(), 'apply')) }, { status: 'changed' });
+});
+
+test('a press that looked like it failed counts if the fresh read shows it off', () => {
+  const { afterRecheck } = require('../src/engine.js');
+  assert.deepStrictEqual(afterRecheck({ status: 'failed', reason: 'no_flip' }, { status: 'already' }), { status: 'changed' });
+  assert.deepStrictEqual(afterRecheck({ status: 'failed', reason: 'no_flip' }, { status: 'needs_change' }), { status: 'failed', reason: 'no_flip' });
+  // Nothing was pressed, so an "off" read is not something the extension did.
+  assert.deepStrictEqual(afterRecheck({ status: 'failed' }, { status: 'already' }), { status: 'failed' });
+  assert.deepStrictEqual(afterRecheck({ status: 'failed', reason: 'no_confirm' }, { status: 'already' }), { status: 'failed', reason: 'no_confirm' });
+});
+
+test('README site table matches the recipes', () => {
+  const { table } = require('../scripts/sites.js');
+  const readme = require('fs').readFileSync(require('path').join(__dirname, '..', 'README.md'), 'utf8');
+  assert.ok(readme.includes(table()), 'run npm run sites');
+});
+
+test('manifest asks for no host that no automatic recipe uses', () => {
+  const fs = require('fs'); const path = require('path');
+  const root = path.join(__dirname, '..');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+  const ids = JSON.parse(fs.readFileSync(path.join(root, 'recipes/index.json'), 'utf8'));
+  const used = new Set(ids.flatMap((id) => JSON.parse(fs.readFileSync(path.join(root, `recipes/${id}.json`), 'utf8')).hosts));
+  for (const h of manifest.optional_host_permissions) assert.ok(used.has(h), `${h} is unused`);
 });

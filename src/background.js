@@ -69,7 +69,10 @@ async function runSite(recipe, mode) {
   if (!(await hasAccess(recipe))) return { status: 'no_access' };
   await stage(recipe.id, mode === 'apply' ? 'turning_off' : 'checking');
   const result = await runOnce(recipe, mode);
-  if (mode !== 'apply' || !['changed', 'unconfirmed'].includes(result.status)) return result;
+  const pressed = ['changed', 'unconfirmed'].includes(result.status) || result.reason === 'no_flip';
+  if (mode !== 'apply' || !pressed) return result;
+  // Access can be taken away mid-run ("I don't use this"). Then don't open the site again.
+  if (!(await hasAccess(recipe))) return result;
   // Load the page again and only read it, so "Off" means the site kept it.
   await stage(recipe.id, 'confirming');
   await new Promise((r) => setTimeout(r, 2000));
@@ -150,15 +153,22 @@ async function saveResult(id, result, mode) {
   await updateBadge();
 }
 
+// The automatic sites the person hasn't marked "I don't use this".
+async function inUse() {
+  const { skip = [] } = await chrome.storage.local.get('skip');
+  return (await loadRecipes()).filter((r) => !r.manual && !skip.includes(r.id));
+}
+
 async function updateBadge() {
   const all = await chrome.storage.local.get(null);
+  const ids = new Set((await inUse()).map((r) => r.id));
   const bad = Object.entries(all).filter(([k, v]) =>
-    k.startsWith('r:') && (BADGE.includes(v.status) || v.reason === 'did_not_stick')).length;
+    k.startsWith('r:') && ids.has(k.slice(2)) && (BADGE.includes(v.status) || v.reason === 'did_not_stick')).length;
   await chrome.action.setBadgeText({ text: bad ? String(bad) : '' });
   await chrome.action.setBadgeBackgroundColor({ color: '#B3261E' });
 }
 
-// ---- Weekly check. It only reads, and skips sites marked weekly: false.
+// ---- Weekly check. It only reads, and only on sites with access given.
 // The ids in the current run, for the popup's progress bar. Added to, not replaced,
 // so a press during the weekly check keeps the count right.
 async function addToBatch(ids) {
@@ -172,8 +182,7 @@ async function weeklyCheck() {
   if (settings.weekly !== true) return; // off until the person turns it on
   await chrome.storage.local.set({ lastWeekly: Date.now() });
   const ids = [];
-  for (const r of await loadRecipes()) {
-    if (r.weekly === false) continue;
+  for (const r of await inUse()) {
     try { if (await hasAccess(r)) ids.push(r.id); } catch (e) { /* next site */ }
   }
   await addToBatch(ids);
@@ -189,7 +198,25 @@ async function ensureAlarm() {
   if (!lastWeekly) await chrome.storage.local.set({ lastWeekly: Date.now() });
 }
 
-chrome.runtime.onInstalled.addListener(() => { ensureAlarm(); updateBadge(); });
+// Results for sites that are now steps only, or gone, would keep the badge red with no row to explain it.
+async function dropOldResults() {
+  const keep = new Set((await loadRecipes()).filter((r) => !r.manual).map((r) => `r:${r.id}`));
+  const all = await chrome.storage.local.get(null);
+  for (const k of Object.keys(all)) if (k.startsWith('r:') && !keep.has(k)) await chrome.storage.local.remove(k);
+}
+
+chrome.runtime.onInstalled.addListener(async () => { await dropOldResults(); ensureAlarm(); updateBadge(); });
+
+// Turning the weekly check on starts the week from that moment, not from install day.
+chrome.storage.onChanged.addListener(async (changes, area) => {
+  if (area !== 'local') return;
+  const s = changes.settings;
+  if (s && s.newValue?.weekly === true && s.oldValue?.weekly !== true) {
+    await chrome.alarms.clear('weekly');
+    await chrome.alarms.create('weekly', { periodInMinutes: 7 * 24 * 60, delayInMinutes: 7 * 24 * 60 });
+  }
+  if (changes.skip) updateBadge();
+});
 chrome.runtime.onStartup.addListener(() => { ensureAlarm(); updateBadge(); });
 chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'weekly') weeklyCheck(); });
 

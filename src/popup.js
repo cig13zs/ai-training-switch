@@ -15,7 +15,7 @@ const STAGE = {
 const LOOK = ['needs_change', 'not_found', 'ambiguous', 'failed', 'unconfirmed'];
 
 let recipes = [];
-let state = { results: {}, granted: {}, work: { running: null, waiting: [] }, batch: [], weekly: true };
+let state = { results: {}, granted: {}, work: { running: null, waiting: [] }, batch: [], weekly: false, skip: new Set() };
 const openRows = new Set();
 const denied = new Set();
 let lastSeen = null;
@@ -54,7 +54,9 @@ function view(r) {
 }
 
 const ORDER = { look: 0, work: 1, signin: 2, new: 3, off: 4 };
-const auto = () => recipes.filter((r) => !r.manual);
+const automatic = () => recipes.filter((r) => !r.manual);
+// Sites the person uses. The ones they marked "I don't use this" sit apart and count for nothing.
+const auto = () => automatic().filter((r) => !state.skip.has(r.id));
 
 function summary() {
   const sites = auto();
@@ -64,6 +66,7 @@ function summary() {
   const off = views.filter((v) => v.group === 'off').length;
   const look = views.filter((v) => v.group === 'look').length;
   const signin = views.filter((v) => v.group === 'signin').length;
+  if (!sites.length) return 'Every site is marked Not using';
   if (!sites.some((r) => state.results[r.id] && state.granted[r.id])) return 'Not set up yet';
   if (off === sites.length) return `Off on all ${off} sites`;
   const parts = [`Off on ${off} of ${sites.length}`];
@@ -111,6 +114,11 @@ function hero() {
       el('p', { textContent: 'You can close this. It keeps going, and opens each page in a background tab for a few seconds.' }));
     return;
   }
+  if (!sites.length) {
+    box.className = 'hero compact';
+    box.append(el('p', { textContent: "You've marked every site as one you don't use. Open one under Not using to bring it back." }));
+    return;
+  }
   const views = sites.map(view);
   const needs = views.some((v) => v.group !== 'off');
   if (needs) {
@@ -118,7 +126,7 @@ function hero() {
     btn.addEventListener('click', () => start(sites.filter((r) => view(r).group !== 'off'), 'all'));
     const fresh = !sites.some((r) => state.results[r.id]);
     box.append(btn, el('p', { textContent: fresh
-      ? `Chrome will ask once for these ${sites.length} sites. Each page opens in a background tab for a few seconds. If you're signed out of a site, it says so and changes nothing.`
+      ? `Chrome will warn that this can read and change your data on these ${sites.length} sites. It only opens each one's AI setting in a background tab. If you're signed out of one, it leaves it alone. Don't use some? Mark them below first.`
       : 'Sites that are already off are left alone.' }));
   } else {
     box.className = 'hero compact';
@@ -143,14 +151,19 @@ function row(r, v) {
   if (!open) return li;
 
   const panel = el('div', { className: 'panel', id: panelId });
-  if (r.manual) {
+  if (v.group === 'skip') {
+    panel.append(el('p', { textContent: `Left out because you don't use ${r.name}. Nothing is checked or changed there.` }));
+    const back = el('button', { className: 'btn ghost', textContent: 'I use this after all', attrs: { 'data-key': `go-${r.id}` } });
+    back.addEventListener('click', () => setSkip(r.id, false));
+    panel.append(el('div', { className: 'actions' }, back));
+  } else if (r.manual) {
     panel.append(el('ol', {}, ...r.openSteps.map((s) => el('li', { textContent: s }))));
+    if (r.note) panel.append(el('p', { textContent: r.note }));
     panel.append(el('div', { className: 'actions' },
       el('a', { className: 'btn ghost', href: r.settingsUrl, target: '_blank', rel: 'noopener', textContent: `Open ${r.name}`, attrs: { 'data-key': `open-${r.id}` } })));
   } else {
     panel.append(el('p', { textContent: v.detail }));
     if (r.note) panel.append(el('p', { textContent: r.note }));
-    if (r.weekly === false) panel.append(el('p', { textContent: `Left out of the weekly check. ${r.name}'s terms ban automated browsing, so it only opens ${r.name} when you press a button here.` }));
     const actions = el('div', { className: 'actions' });
     if (v.group !== 'work') {
       const res = state.results[r.id];
@@ -165,10 +178,32 @@ function row(r, v) {
       forget.addEventListener('click', async () => { await send({ type: 'forget', id: r.id }); refresh(`row-${r.id}`); });
       actions.append(forget);
     }
+    if (v.group !== 'work') {
+      const skip = el('button', { className: 'btn link', textContent: "I don't use this", attrs: { 'data-key': `skip-${r.id}` } });
+      skip.addEventListener('click', () => setSkip(r.id, true));
+      actions.append(skip);
+    }
     panel.append(actions);
   }
   li.append(panel);
   return li;
+}
+
+// "I don't use this" also gives back access and forgets the last result, so the site
+// is out of the weekly check and the badge without any extra rule in the worker.
+async function setSkip(id, on) {
+  const name = recipes.find((r) => r.id === id)?.name || 'Site';
+  // Where focus goes next: the row after this one, or this site's new row if it was the last.
+  const ids = order.filter((x) => x !== id);
+  const next = on ? (ids[order.indexOf(id)] || ids.at(-1)) : null;
+  if (on) { openRows.delete(id); await send({ type: 'forget', id }); }
+  // Its own key, read fresh, so a change to another setting meanwhile isn't overwritten.
+  const { skip = [] } = await chrome.storage.local.get('skip');
+  const list = new Set(skip);
+  on ? list.add(id) : list.delete(id);
+  await chrome.storage.local.set({ skip: [...list] });
+  await refresh(next ? `row-${next}` : `row-${id}`);
+  $('live').textContent = on ? `${name} moved to Not using.` : `${name} moved back to Your sites.`;
 }
 
 function announce() {
@@ -192,6 +227,10 @@ function render(focusKey) {
   else list.sort((a, b) => ORDER[a[1].group] - ORDER[b[1].group]);
   order = list.map(([r]) => r.id);
   $('sites').replaceChildren(...list.map(([r, v]) => row(r, v)));
+  const skipped = automatic().filter((r) => state.skip.has(r.id));
+  $('skipped').replaceChildren(...skipped.map((r) => row(r, { group: 'skip', pill: ['Not using', 'quiet'] })));
+  $('skipHead').hidden = !skipped.length;
+  $('sitesHead').hidden = !list.length;
   $('manual').replaceChildren(...recipes.filter((r) => r.manual).map((r) => row(r, { pill: ['Steps', 'quiet'] })));
   $('weekly').checked = state.weekly;
   announce();
@@ -210,13 +249,14 @@ async function refresh(focusKey) {
   const results = {};
   for (const [k, v] of Object.entries(local)) if (k.startsWith('r:')) results[k.slice(2)] = v;
   const granted = {};
-  await Promise.all(auto().map(async (r) => { granted[r.id] = await chrome.permissions.contains({ origins: r.hosts }); }));
+  await Promise.all(automatic().map(async (r) => { granted[r.id] = await chrome.permissions.contains({ origins: r.hosts }); }));
   if (mine !== seq) return; // a newer refresh is on its way
   state = {
     results, granted,
     work: session.work || { running: null, waiting: [] },
     batch: session.batch || [],
     weekly: local.settings?.weekly === true,
+    skip: new Set(Array.isArray(local.skip) ? local.skip : []),
   };
   render(focusKey);
 }
@@ -227,7 +267,7 @@ $('weekly').addEventListener('change', async (e) => {
   await chrome.storage.local.set({ settings: { ...settings, weekly: e.target.checked }, lastWeekly: Date.now() });
 });
 
-const WATCH = (k) => k.startsWith('r:') || ['work', 'batch', 'settings'].includes(k);
+const WATCH = (k) => k.startsWith('r:') || ['work', 'batch', 'settings', 'skip'].includes(k);
 (async () => {
   const reply = await send({ type: 'recipes' }).catch(() => null);
   if (!Array.isArray(reply)) {

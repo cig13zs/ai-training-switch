@@ -6,8 +6,16 @@ function area(store, onChange, name) {
       const list = typeof keys === 'string' ? [keys] : Array.isArray(keys) ? keys : Object.keys(keys);
       return Object.fromEntries(list.filter((k) => k in store).map((k) => [k, store[k]]));
     },
-    async set(obj) { Object.assign(store, obj); onChange.forEach((f) => f(obj, name)); },
-    async remove(k) { delete store[k]; onChange.forEach((f) => f({}, name)); },
+    async set(obj) {
+      const changes = Object.fromEntries(Object.keys(obj).map((k) => [k, { oldValue: store[k], newValue: obj[k] }]));
+      Object.assign(store, obj);
+      onChange.forEach((f) => f(changes, name));
+    },
+    async remove(k) {
+      const changes = { [k]: { oldValue: store[k] } };
+      delete store[k];
+      onChange.forEach((f) => f(changes, name));
+    },
   };
 }
 function event() {
@@ -33,7 +41,7 @@ function fakeChrome({ granted = [], local = {}, session = {}, grant = true } = {
     },
     runtime: { id: 'me', sendMessage: null, onMessage: event(), onInstalled: event(), onStartup: event(), getURL: (p) => p, getPlatformInfo: (f) => f && f({}) },
     action: { async setBadgeText(o) { log.push(['badge', o.text]); }, async setBadgeBackgroundColor() {} },
-    alarms: { async get() { return undefined; }, async create(n) { log.push(['alarm', n]); }, onAlarm: event() },
+    alarms: { async get() { return undefined; }, async create(n, o) { log.push(['alarm', n, o]); }, async clear(n) { log.push(['clear', n]); return true; }, onAlarm: event() },
   };
   return c;
 }

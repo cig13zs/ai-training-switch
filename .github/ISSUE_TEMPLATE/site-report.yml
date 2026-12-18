@@ -1,0 +1,49 @@
+name: I tried a site
+description: Tell us what happened when you used it on a real account.
+labels: [site]
+body:
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options:
+        - ChatGPT
+        - Claude
+        - Google Gemini
+        - GitHub Copilot
+        - Twitch
+        - Perplexity
+        - Grammarly
+        - Adobe
+        - Pinterest
+        - Tumblr
+        - LinkedIn
+        - X
+        - Grok
+        - Meta (Facebook, Instagram)
+        - Microsoft Copilot
+        - Another site
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happened
+      options:
+        - It worked, and the setting really is off on the site
+        - It said it couldn't find the switch
+        - It changed the wrong thing, or said off when it was still on
+        - It said I was signed out, but I wasn't
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else
+      description: What the popup said, and what the settings page shows now. A screenshot of the settings page helps a lot. Cover your name and email.
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: "0.3.0"

@@ -33,5 +33,6 @@
   "source": "https://support.google.com/gemini/answer/13278892",
   "sourceNote": "Official help: Settings > Gemini History. Training is its own box, \"Chat content including text & uploads\", saved with a Turn off button. The old \"Keep activity\" switch is now called History; if History is off the box is off too. The recipe opens the On menu, unticks that box only, presses Turn off and never the delete option. Exact menu layout not seen yet.",
   "checkedAgainstHelp": "2026-12-14",
-  "triedOnRealPage": false
+  "triedOnRealPage": false,
+  "note": "It unticks only the training box and leaves your Gemini History as it is. Nothing is deleted."
 }

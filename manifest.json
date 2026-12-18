@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AI Training Switch",
-  "version": "0.2.0",
-  "description": "Turn off AI training on your accounts in one place, and get told when a site turns it back on.",
+  "version": "0.3.0",
+  "description": "Turn off AI training on your accounts from one place. An optional weekly check tells you if a site turns it back on.",
   "permissions": [
     "storage",
     "alarms",
@@ -15,12 +15,10 @@
     "https://claude.ai/*",
     "https://github.com/*",
     "https://myactivity.google.com/*",
-    "https://www.linkedin.com/*",
     "https://www.perplexity.ai/*",
     "https://www.pinterest.com/*",
     "https://www.tumblr.com/*",
-    "https://www.twitch.tv/*",
-    "https://x.com/*"
+    "https://www.twitch.tv/*"
   ],
   "background": {
     "service_worker": "src/background.js"
